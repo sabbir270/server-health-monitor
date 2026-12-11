@@ -1,0 +1,7 @@
+/var/log/server-health-monitor.log {
+    weekly
+    rotate 4
+    compress
+    missingok
+    notifempty
+}
