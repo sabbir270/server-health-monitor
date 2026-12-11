@@ -1,0 +1,11 @@
+[Unit]
+Description=Server health checks (CPU, memory, disk, services, network)
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/opt/server-health-monitor/monitor.sh -c /etc/server-health-monitor/monitor.conf
+# exit code 2 means "a check is critical", not "the script failed"
+SuccessExitStatus=2
+Nice=10
