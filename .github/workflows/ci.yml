@@ -1,0 +1,15 @@
+name: CI
+
+on: [push, pull_request]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: ShellCheck
+        run: shellcheck -x monitor.sh install.sh tests/test_monitor.sh
+      - name: Unit tests
+        run: bash tests/test_monitor.sh
+      - name: Smoke test (dry run on the runner)
+        run: bash monitor.sh -n -c monitor.conf.example || [ $? -eq 2 ]
