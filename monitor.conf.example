@@ -1,0 +1,25 @@
+# Copy to monitor.conf (or /etc/server-health-monitor/monitor.conf) and adjust.
+# shellcheck disable=SC2034  # variables are used by monitor.sh
+
+CPU_LOAD_WARN=1.5
+MEM_WARN=90
+DISK_WARN=85
+DISK_EXCLUDE_TYPES="tmpfs devtmpfs overlay squashfs"
+
+SERVICES="ssh docker"
+PORTS="22 80"
+DNS_NAMES="github.com google.com"
+PING_HOSTS="1.1.1.1 8.8.8.8"
+PING_MAX_MS=200
+HTTP_URLS="http://localhost/health/"
+
+STATE_DIR="/var/lib/server-health-monitor"
+LOG_FILE="/var/log/server-health-monitor.log"
+
+# Telegram: create a bot with @BotFather, then get your chat id from
+# https://api.telegram.org/bot<TOKEN>/getUpdates after sending the bot a message.
+TELEGRAM_BOT_TOKEN=""
+TELEGRAM_CHAT_ID=""
+
+# E-mail (needs a configured `mail` command, e.g. package mailutils)
+EMAIL_TO=""
